@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Sparsh & Mansi Forever 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(45deg, #1a1a2e, #16213e, #0f3460, #533a71);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            color: white;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.5; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+        }
+        
+        /* Hero section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53, #ff6b9d, #c44569);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+            text-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+        }
+        
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(255, 107, 107, 0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(255, 107, 107, 0.8)); }
+        }
+        
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .love-meter {
+            width: 300px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 2rem auto;
+            position: relative;
+        }
+        
+        .love-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e53, #ff6b9d);
+            border-radius: 10px;
+            animation: fillUp 3s ease-out 1s both;
+            position: relative;
+        }
+        
+        @keyframes fillUp {
+            from { width: 0%; }
+            to { width: 103%; }
+        }
+        
+        .love-percentage {
+            position: absolute;
+            top: -35px;
+            right: 0;
+            font-weight: 600;
+            font-size: 1.2rem;
+            animation: countUp 3s ease-out 1s both;
+        }
+        
+        /* Pulsing heart */
+        .heart {
+            font-size: 3rem;
+            color: #ff6b6b;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin: 2rem 0;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        /* Timeline section */
+        .timeline-section {
+            position: relative;
+            min-height: 100vh;
+            padding: 5rem 0;
+            z-index: 10;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #ffd89b, #19547b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            padding: 0 2rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin: 3rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: slideInUp 0.8s ease-out forwards;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            text-align: right;
+        }
+        
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 2rem;
+            border-radius: 15px;
+            width: 45%;
+            position: relative;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(255, 107, 107, 0.3);
+        }
+        
+        .timeline-date {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ff8e53;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-event {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 10;
+        }
+        
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Stats section */
+        .stats-section {
+            padding: 5rem 0;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 107, 107, 0.1), transparent);
+            animation: rotate 4s linear infinite;
+        }
+        
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.3);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Distance visualization */
+        .distance-viz {
+            margin: 3rem auto;
+            text-align: center;
+            position: relative;
+        }
+        
+        .cities {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .city {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .distance-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+        
+        .heart-travel {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            animation: travel 4s ease-in-out infinite;
+        }
+        
+        @keyframes travel {
+            0%, 100% { left: 10%; }
+            50% { left: 85%; }
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 3rem;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .footer h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .timeline-content { width: 80%; margin: 0 auto; }
+            .timeline::before { left: 20px; }
+            .timeline-icon { left: 20px; }
+            .cities { flex-direction: column; gap: 2rem; }
+            .distance-line { display: none; }
+        }
+        
+        /* Secret messages */
+        .secret-message {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 107, 107, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            padding: 1rem;
+            border-radius: 10px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 5s both;
+            z-index: 1000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .secret-message:hover {
+            background: rgba(255, 107, 107, 0.2);
+            transform: scale(1.05);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating particles -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Sparsh 💖 Mansi</h1>
+        <p class="subtitle">A love story that conquered 1930 kilometers (pta nhi jyada bhi hoo sakta hai)</p>
+        <div class="heart">💗</div>
+        <div class="love-meter">
+            <div class="love-fill">
+                <div class="love-percentage">103%</div>
+            </div>
+        </div>
+        <p>From Discord to Forever</p>
+    </section>
+    
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+        <h2 class="section-title">Our Beautiful Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item" style="animation-delay: 0.5s;">
+                <div class="timeline-icon">✨</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">14 November 2024</div>
+                    <div class="timeline-event">First met on Discord - The spark that started everything baby.. haina :Sob: Two hearts finding each other in the digital world.</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item" style="animation-delay: 1s;">
+                <div class="timeline-icon">💕</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">1 December 2024</div>
+                    <div class="timeline-event">I confessed my love to you :sneezing: - The moment that changed everythinggg!</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item" style="animation-delay: 1.5s;">
+                <div class="timeline-icon">💪</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">14 December 2024</div>
+                    <div class="timeline-event">our first month anniversary & abs reveal.. Celebrating love with laughter and showing off those gains!</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item" style="animation-delay: 2s;">
+                <div class="timeline-icon">📹</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">14 January 2025</div>
+                    <div class="timeline-event">First video call on 2nd month anniversary - Finally seeing each other's faces light up in real time!</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item" style="animation-delay: 2.5s;">
+                <div class="timeline-icon">🌐</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">14 February 2025</div>
+                    <div class="timeline-event">I made a website just for u like i did now - Because love speaks in code! A programmer's way of saying "you're everything".</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item" style="animation-delay: 3s;">
+                <div class="timeline-icon">🎉</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">14 March 2025</div>
+                    <div class="timeline-event">Mystery adventure month - (me sachmee bhul gya kya hua tha lol) Whatever happened, it was fun and filled with love!</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item" style="animation-delay: 3.5s;">
+                <div class="timeline-icon">👶</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">14 April 2025</div>
+                    <div class="timeline-event">Shared childhood photos - Little me meeting present Mansi, connecting past and present with love.</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item" style="animation-delay: 4s;">
+                <div class="timeline-icon">🎂</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">27 June 2025</div>
+                    <div class="timeline-event">Mansi's birthday celebration - Necklace, chocolates, and heartfelt letters across 1xxx (1700+ hoga) km of love!</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item" style="animation-delay: 4.5s;">
+                <div class="timeline-icon">💖</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">10 August 2025</div>
+                    <div class="timeline-event">Today - 269 days of pure love, countless memories, and a future full of possibilities!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <h2 class="section-title">Love Statistics</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="daysSinceMeeting">269</div>
+                <div class="stat-label">Days Since First Meeting</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="daysSinceConfession">252</div>
+                <div class="stat-label">Days Since Confession</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1930</div>
+                <div class="stat-label">Kilometers Apart</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Love Level</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">2</div>
+                <div class="stat-label">Cities Connected</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1</div>
+                <div class="stat-label">Epic Love Story</div>
+            </div>
+        </div>
+        
+        <!-- Distance Visualization -->
+        <div class="distance-viz">
+            <h3>Love Knows No Distance</h3>
+            <div class="cities">
+                <div class="city">📍 Bangalore<br>Sparsh</div>
+                <div class="distance-line">
+                    <div class="heart-travel">💖</div>
+                </div>
+                <div class="city">📍 Jaipur<br>Mansi</div>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.8;">1930 kilometers of distance, but hearts beating as one</p>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <h3>Until We Meet Again</h3>
+        <p>From virtual hugs to real ones - the best is yet to come! 💕</p>
+        <p style="margin-top: 1rem; opacity: 0.7;">Made with 💖 by Sparsh for his queen Mansi</p>
+    </footer>
+    
+    <!-- Secret Message -->
+    <div class="secret-message" onclick="showSecretMessage()">
+        🔐 Click for secret message
+    </div>
+    
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                
+                // Random colors for particles
+                const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffd93d', '#ff8a80'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Update statistics in real-time
+        function updateStats() {
+            const meetingDate = new Date('2024-11-14');
+            const confessionDate = new Date('2024-12-01');
+            const today = new Date();
+            
+            const daysSinceMeeting = Math.floor((today - meetingDate) / (1000 * 60 * 60 * 24));
+            const daysSinceConfession = Math.floor((today - confessionDate) / (1000 * 60 * 60 * 24));
+            
+            // Animate counting up
+            animateNumber('daysSinceMeeting', daysSinceMeeting, 2000);
+            animateNumber('daysSinceConfession', daysSinceConfession, 2000);
+        }
+        
+        // Animate number counting
+        function animateNumber(elementId, targetNumber, duration) {
+            const element = document.getElementById(elementId);
+            const startNumber = 0;
+            const increment = targetNumber / (duration / 50);
+            let currentNumber = startNumber;
+            
+            const timer = setInterval(() => {
+                currentNumber += increment;
+                if (currentNumber >= targetNumber) {
+                    currentNumber = targetNumber;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(currentNumber);
+            }, 50);
+        }
+        
+        // Secret message function
+        function showSecretMessage() {
+            const messages = [
+                "Binary message: 01010011 01110000 01100001 01110010 01110011 01101000 00100000 01101100 01101111 01110110 01100101 01110011 00100000 01001101 01100001 01101110 01110011 01101001 00100000 01100110 01101111 01110010 01100101 01110110 01100101 01110010",
+                "Decoded: Sparsh loves Mansi forever 💖",
+                "PS: You're the best thing that happened to me! 🌟",
+                "Can't wait to hold you in my arms someday 🤗",
+                "Every line of code I write thinks of you 💻💕"
+            ];
+            
+            let messageIndex = 0;
+            const showNextMessage = () => {
+                alert(messages[messageIndex]);
+                messageIndex++;
+                if (messageIndex < messages.length) {
+                    setTimeout(showNextMessage, 1000);
+                }
+            };
+            showNextMessage();
+        }
+        
+        // Intersection Observer for timeline animations
+        function setupScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.timeline-item, .stat-card').forEach(item => {
+                observer.observe(item);
+            });
+        }
+        
+        // Add some interactive hover effects
+        function addInteractiveEffects() {
+            // Make hearts pulse when clicked
+            document.addEventListener('click', (e) => {
+                if (Math.random() > 0.7) { // 30% chance
+                    createHeartExplosion(e.clientX, e.clientY);
+                }
+            });
+        }
+        
+        // Create heart explosion effect
+        function createHeartExplosion(x, y) {
+            for (let i = 0; i < 6; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '💖';
+                heart.style.position = 'fixed';
+                heart.style.left = x + 'px';
+                heart.style.top = y + 'px';
+                heart.style.fontSize = '20px';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '9999';
+                heart.style.animation = `heartExplode 1s ease-out forwards`;
+                
+                // Random direction for each heart
+                const angle = (i / 6) * Math.PI * 2;
+                const distance = 100;
+                const endX = x + Math.cos(angle) * distance;
+                const endY = y + Math.sin(angle) * distance;
+                
+                heart.style.setProperty('--end-x', endX + 'px');
+                heart.style.setProperty('--end-y', endY + 'px');
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 1000);
+            }
+        }
+        
+        // Add CSS for heart explosion
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes heartExplode {
+                0% {
+                    transform: translate(0, 0) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(calc(var(--end-x) - 50vw), calc(var(--end-y) - 50vh)) scale(0);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Initialize everything
+        window.addEventListener('load', () => {
+            createParticles();
+            updateStats();
+            setupScrollAnimations();
+            addInteractiveEffects();
+            
+            // Add some random sparkle effects
+            setInterval(() => {
+                if (Math.random() > 0.8) {
+                    const sparkle = document.createElement('div');
+                    sparkle.innerHTML = '✨';
+                    sparkle.style.position = 'fixed';
+                    sparkle.style.left = Math.random() * window.innerWidth + 'px';
+                    sparkle.style.top = Math.random() * window.innerHeight + 'px';
+                    sparkle.style.fontSize = '20px';
+                    sparkle.style.pointerEvents = 'none';
+                    sparkle.style.zIndex = '1000';
+                    sparkle.style.animation = 'fadeIn 0.5s ease-in, fadeIn 0.5s ease-out 0.5s reverse';
+                    
+                    document.body.appendChild(sparkle);
+                    setTimeout(() => sparkle.remove(), 1000);
+                }
+            }, 3000);
+        });
+        
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
